@@ -1,0 +1,94 @@
+{
+  "github_username": "Daryn2005",
+  "gpu_uuid": "GPU-723b475b-916d-ba17-c4f0-c09a2c274a94",
+  "cpu_signature": "x86_64::2",
+  "cpu_count": 2,
+  "cpu_line_bytes": 64,
+  "instance_seed": 4033347159119991645,
+  "mpi_ranks": 4,
+  "cart_dims": [
+    2,
+    2
+  ],
+  "global_grid": [
+    512,
+    512
+  ],
+  "local_padded_shape": [
+    258,
+    258
+  ],
+  "stencil_steps": 300,
+  "shm_iters": 40000000,
+  "dx": 0.001949317738791423,
+  "dt": 3.562355235452224e-06,
+  "dt_max": 3.9581724838358046e-06,
+  "kappa_max": 0.23999962497115201,
+  "kappa_min": 0.08000037502884799,
+  "gpu_serialized_ms": 1223.4649658203125,
+  "gpu_overlapped_ms": 1558.996826171875,
+  "wall_serialized_ms": 1227.2539049999996,
+  "wall_overlapped_ms": 1559.0346879999997,
+  "parity_max_diff": 0.0,
+  "parity_passed": true,
+  "ptx_counts": {
+    "st_shared_f64": 5,
+    "ld_shared_f64": 5,
+    "bar_sync": 1
+  },
+  "ptx_audit_passed": true,
+  "shm_stride_ms": {
+    "1": 597.510351999972,
+    "8": 169.12867700000334,
+    "16": 156.36376699995935
+  },
+  "false_sharing_ratio_stride1_vs_stride8": 3.5328742741833206,
+  "cpu_line_index_by_stride": {
+    "1": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "8": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "16": [
+      0,
+      2,
+      4,
+      6
+    ]
+  },
+  "llvm_counts": {
+    "load_i64": 8,
+    "store_i64": 10
+  },
+  "llvm_audit_passed": true,
+  "energy_trace": [
+    {
+      "step": 0,
+      "energy": 0.10176466463105488,
+      "l2_residual": 0.0
+    },
+    {
+      "step": 100,
+      "energy": 0.10174988346065446,
+      "l2_residual": 1.1875919432519447e-05
+    },
+    {
+      "step": 200,
+      "energy": 0.1017402233968456,
+      "l2_residual": 1.1622186887600276e-05
+    },
+    {
+      "step": 300,
+      "energy": 0.10173132830394092,
+      "l2_residual": 1.1383805780702766e-05
+    }
+  ],
+  "energy_monotonic_nonincreasing": true
+}
