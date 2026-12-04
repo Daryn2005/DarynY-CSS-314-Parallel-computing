@@ -1,0 +1,92 @@
+GUSTAFSON SCALING LAB — ACTUAL SHORT TEST MEASUREMENTS
+======================================================
+
+IMPORTANT SCOPE
+---------------
+These are REAL elapsed-time measurements from executing the benchmark
+functions in this ChatGPT Linux x86_64 / Python 3.13.5 environment.
+
+They are NOT the full assignment run and are NOT results from the user's
+laptop. To make the tests finish quickly, small workloads were used:
+- Task 1: 30,000 Monte Carlo samples per worker
+- Task 2: 128 array elements per worker and 2 sweeps
+- Task 3: 500 filter items per worker
+- Task 4: 12 particles for p=1, 17 particles for p=2, 2 time steps
+
+The assignment's normal calibration targets and full workload settings
+were not used. Therefore these values are diagnostic sample measurements,
+not a valid substitute for the required full benchmark submission.
+
+ENVIRONMENT
+-----------
+OS: Linux
+Architecture: x86_64
+Python: 3.13.5
+
+MEASURED RESULTS
+----------------
+Task                 Mode  P   T_p (s)   T_serial (s)  alpha_p   E_weak   S_scaled
+task1_mc             -     1   0.034549  0.000137      0.003966  1.000000 1.000000
+task1_mc             -     2   0.028695  0.000087      0.003022  1.203994 1.996978
+
+task2_membw           -     1   1.058496  0.001460      0.001380  1.000000 1.000000
+task2_membw           -     2   0.955110  0.001194      0.001250  1.108246 1.998750
+
+task3_serial_dom      -     1   0.870509  0.002075      0.002383  1.000000 1.000000
+task3_serial_dom      -     2   0.970498  0.001745      0.001798  0.896971 1.998202
+
+task4_nbody_weak      ipc   1   1.625245  0.000405      0.000249  1.000000 1.000000
+task4_nbody_weak      shm   1   0.944235  0.006605      0.006995  1.000000 1.000000
+task4_nbody_weak      ipc   2   1.558054  0.000310      0.000199  1.043125 1.999801
+task4_nbody_weak      shm   2   0.894758  0.001206      0.001348  1.055297 1.998652
+
+Definitions:
+alpha_p  = T_serial / T_p
+E_weak   = T_1 / T_p
+S_scaled = p - alpha_p * (p - 1)
+
+ACTUAL HASHES
+-------------
+task1_mc p=1:
+1e412d515bb91c39bee7495f6fa820207b8e9498b9898754be6421ad59d1c7c6
+task1_mc p=2:
+d50f4a987897deca53cfbab73599831a4b30f9088ca5d0a929f7d58f541fd723
+
+task2_membw p=1:
+d497a46db6941827be582ac65d8e66d21c5f521bac3be120b466ac7f8cc4b862
+task2_membw p=2:
+1bfa57afcc7006ab50110e9c879ce9f5b2fc441f3ef76a8b01a776c7249c488f
+
+task3_serial_dom p=1:
+a254a0115be37e30d067280a0fb2a12d7e798f9e57405dc20f5faa14a1114bb0
+task3_serial_dom p=2:
+0587be5692f3b0e30d067280a0fb2a12d7e798f9e57405dc20f5faa14a1114bb0
+
+task4 IPC p=1:
+757db0184373f4936657d021dbfca45645ea447da4f3da5eeb05a5570d691c81
+task4 SHM p=1:
+60cf6cc32f2c1a68ed88db3dce16c34123cbe3d7caaa6f0e4a507df905e5cd93
+task4 IPC p=2:
+e095090485fefd475344c56b2b4e945095310279261f7a934954afdd28d0c580
+task4 SHM p=2:
+52e5110bb781d2e27048ae9cdcb846721f0a2a6e9dabf442f497c89239d54322
+
+ISSUES FOUND IN THE SUPPLIED PACKAGE
+------------------------------------
+1. task2_membw.py uses hashlib_buf(), which calls sha256_obj(), but does
+   not import hashlib. The short test had to supply the missing module
+   reference in the test harness.
+2. The Task 4 shared-memory worker emitted BufferError while closing
+   shared memory because exported memory views were still active.
+3. The Task 4 IPC and SHM hashes from this short test did not match.
+   Consequently, the Task 4 equivalence check cannot be considered passed.
+4. The official verifier requires all four complete JSONL logs and at
+   least 5,700 seconds (95 minutes) of recorded trial runtime. This short
+   diagnostic did not meet that requirement and is not verifier-passing.
+
+CONCLUSION
+----------
+This file reports actual measured short-test values, not invented values.
+Do not submit it as proof of a completed full lab. Run the corrected full
+benchmark on the required platform, preserve logs/task1.jsonl through
+logs/task4.jsonl, and run verify_gustafson.py to obtain the official result.
